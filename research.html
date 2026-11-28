@@ -1,286 +1,76 @@
+<!DOCTYPE html>
 <html lang="en">
-   <head>
-      <link rel="icon" href="img/favicon.ico">
-      <link rel="apple-touch-icon" href="img/favicon.ico">
-      <link rel="stylesheet" data-href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap">
-      <meta name="viewport" content="width=device-width">
-      <meta charset="utf-8">
-      <title>Aliaksandr Melnichenka, Research</title>
-      <meta name="description" content="First-author paper in The Astrophysical Journal (2026) and co-first-author manuscript at Physical Review Letters. Research with Lazarian (UW-Madison), Levitov (MIT), Fuller (Caltech).">
-      <link rel="icon" href="img/favicon.ico">
-      <meta name="keywords" content="Aliaksandr Melnichenka, computational physics, MHD turbulence, self-interacting dark matter, Dirac fluids, Faraday rotation, radio polarimetry, electron hydrodynamics">
-      <meta name="next-head-count" content="6">
-      <link rel="preload" href="css/styles.css?v=20261107p" as="style">
-      <link rel="stylesheet" href="css/styles.css?v=20261107p" data-n-g="">
-      <link rel="stylesheet" href="css/fixes.css?v=20261107p">
-      <noscript data-n-css=""></noscript>
-      <script src="js/script.js"></script>
-      <!-- Auto-play video on scroll script -->
-      <script>
-         document.addEventListener('DOMContentLoaded', function() {
-            const video = document.getElementById('research-video');
-            const videoSection = document.getElementById('video-section');
-            
-            if (video && videoSection) {
-               const observer = new IntersectionObserver((entries) => {
-                  entries.forEach(entry => {
-                     if (entry.isIntersecting) {
-                        // Video is in view, attempt to play
-                        video.muted = true; // Browsers require muted autoplay
-                        video.play().catch(e => {
-                           console.log('Autoplay prevented:', e);
-                           // If autoplay fails, show play button with subtle animation
-                           video.style.filter = 'brightness(0.8)';
-                           setTimeout(() => {
-                              video.style.filter = 'brightness(1)';
-                           }, 300);
-                        });
-                     } else {
-                        // Video is out of view, pause it
-                        video.pause();
-                     }
-                  });
-               }, {
-                  threshold: 0.5 // Trigger when 50% of video is visible
-               });
-               
-               observer.observe(videoSection);
-               
-               // Add click handler to unmute and ensure proper playback
-               video.addEventListener('click', function() {
-                  if (video.muted) {
-                     video.muted = false;
-                     video.play();
-                     // Show brief notification that sound is now on
-                     showSoundNotification();
-                  }
-               });
-            }
-         });
-         
-         function showSoundNotification() {
-            const notification = document.createElement('div');
-            notification.innerHTML = '🔊 Sound enabled';
-            notification.style.cssText = `
-               position: fixed;
-               top: 20px;
-               right: 20px;
-               background: rgba(59, 130, 246, 0.9);
-               color: white;
-               padding: 12px 20px;
-               border-radius: 8px;
-               font-weight: 500;
-               z-index: 1000;
-               backdrop-filter: blur(10px);
-               transform: translateY(-20px);
-               opacity: 0;
-               transition: all 0.3s ease;
-            `;
-            document.body.appendChild(notification);
-            
-            // Animate in
-            setTimeout(() => {
-               notification.style.transform = 'translateY(0)';
-               notification.style.opacity = '1';
-            }, 10);
-            
-            // Remove after 3 seconds
-            setTimeout(() => {
-               notification.style.transform = 'translateY(-20px)';
-               notification.style.opacity = '0';
-               setTimeout(() => document.body.removeChild(notification), 300);
-            }, 3000);
-         }
-      </script>
-      <style data-href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap">@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfMZs.woff) format('woff')}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuFuYMZs.woff) format('woff')}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2JL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa0ZL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2ZL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+1F00-1FFF}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1pL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2pL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa25L7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7W0Q5nw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2JL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa0ZL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2ZL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+1F00-1FFF}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1pL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa2pL7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa25L7W0Q5n-wU.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7W0Q5nw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-   </head>
-   <body class="bg-white" data-new-gr-c-s-check-loaded="14.1199.0" data-gr-ext-installed="">
-      <div id="__next">
-         <div>
-            <nav class="sticky top-0 bg-white pt-2 pb-6 opacity-90 z-10">
-               <ul class="flex flex-wrap flex-row justify-center mx-6 sm:mx-0 space-x-6 sm:space-x-10 mt-8">
-                  <li class=""><a href="/">Home</a></li>
-                  <li class="text-accent-500"><a href="/research">Research</a></li>
-                  <li class=""><a href="/leadership">Leadership</a></li>
-                  <li class=""><a href="/cv.pdf" target="_blank">CV</a></li>
-<!--                  <li class=""><a href="/stratosphere" style="font-weight: 700;">BUSEL-1</a></li>-->
-               </ul>
-            </nav>
-            <div style="opacity: 1; transform: none;">
-               <main class="my-4 mx-auto flex justify-center">
-                  <div class="container rounded-3xl shadow-2xl w-11/12 md:w-8/12 px-10 py-6 site-card">
-                     
-                     <!-- Hero Section -->
-                     <div class="flex flex-col justify-center lg:grid lg:grid-cols-3 lg:gap-0 mb-4 research-hero">
-                        <div class="research-hero-media">
-                           <img src="img/512_spectrum_visualization.png" alt="Simulated cube of magnetic turbulence" class="rounded-lg research-hero-img">
-                        </div>
-                        <div class="mx-auto w-full sm:w-10/12 lg:w-full lg:col-span-2">
-                           <h2 layoutid="research-title" class="text-3xl sm:text-4xl font-bold mb-2 sm:mb-3 mt-4 lg:mt-0">Research</h2>
-                           <p layoutid="research-intro" class="text-sm sm:text-base lg:w-11/12 text-justify">
-                              Below are my papers, each with a short summary, a key figure and its code, followed by my talks. In every project I do the math, write the simulations, and test the theory against them.
-                           </p>
-                           
-                        </div>
-                     </div>
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Research, Aliaksandr Melnichenka</title>
+   <meta name="description" content="Theory of magnetized turbulence from radio polarization, the history of Europa's ocean, running waves in Dirac fluids, and dark matter around black holes.">
+   <link rel="icon" href="/img/favicon.ico">
+   <link rel="apple-touch-icon" href="/img/favicon.ico">
+   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7W0Q5nw.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_fvQtMwCp50KnMa1ZL7W0Q5nw.woff2) format('woff2')}</style>
+   <link rel="stylesheet" href="css/site.css?v=20261128af">
+   <script src="js/script.js"></script>
+   <script src="js/video.js?v=1" defer></script>
+   <script src="js/waves.js?v=5" defer></script>
+</head>
+<body>
+<nav>
+<div>
+   <a href="/">Home</a>
+   <a href="/research" aria-current="page">Research</a>
+   <a href="/outreach">Outreach</a>
+   <a href="/cv.pdf" target="_blank" rel="noopener">CV</a>
+</div>
+</nav>
+<main>
+<h1>Research</h1>
+<h2>Magnetized turbulence from polarized radio emission</h2>
+<p>Magnetic turbulence shapes star formation and the paths of cosmic rays, but we see it only in projection. Polarized radio emission carries the imprint of the turbulence that emits it and of the magnetized gas that Faraday-rotates it on the way to us. With Alex Lazarian at UW-Madison and Dmitri Pogosyan at Alberta, I introduced the directional spectrum, which uses only the polarization directions of a single map. I derived when it responds to the Faraday screen and when to the emitting region, and showed that it is more sensitive to the screen than&nbsp;earlier&nbsp;measures.</p>
+<figure class="wide">
+<div class="maps">
+<div>Emitted<img loading="lazy" src="img/map_emitted.webp?v=3" width="836" height="836" alt="Polarization directions as emitted"></div>
+<div>After the screen<img loading="lazy" src="img/map_screen.webp?v=3" width="836" height="836" alt="The same map after a screen of magnetized gas rotates it"></div>
+</div>
+<figcaption>Polarization directions in my AthenaK simulation of supersonic&nbsp;turbulence.</figcaption>
+</figure>
+<div class="team">
+<figure class="clip">
+<video src="img/slice_flight_lite.mp4" data-hd="img/slice_flight.mp4" poster="img/slice_flight.webp" width="1080" height="1080" controls loop muted playsinline preload="none" aria-label="A slice moving through a simulation of magnetized turbulence"></video>
+<figcaption>Flight through transonic, sub-Alfvénic&nbsp;turbulence.</figcaption>
+</figure>
+<p>When emission and rotation share one volume, I found that for strong mean rotation the polarization at each wavelength is one line-of-sight Fourier mode of the emission. In the <a href="https://arxiv.org/abs/2611.33899" target="_blank" rel="noopener">theory paper</a> they led, I proposed the average at fixed Faraday depth that replaces a Gaussian closure. I tested the theory with AthenaK simulations that took 300,000 CPU hours, and found that intermittency keeps polarization directions correlated far beyond&nbsp;Gaussian&nbsp;predictions.</p>
+<p>Our comparison of measures shows that the polarization gradient spectrum reflects the emission rather than the rotation measure, that the directional spectrum recovers the rotation measure spectrum best from one map, and that the wavelength derivative is&nbsp;limited&nbsp;by&nbsp;noise.</p>
+</div>
 
+<h2>Europa's ocean</h2>
+<p>Europa's ocean may be as old as the moon, or it may have formed billions of years later. With Jim Fuller and Amirhossein Bagheri at Caltech, first as a Summer Undergraduate Research Fellow and now as a continuing collaborator, I test whether the ocean must be&nbsp;primordial.</p>
+<figure class="wide">
+<video src="img/europa_late_ocean_lite.mp4" data-hd="img/europa_late_ocean.mp4" poster="img/europa_late_ocean.webp" width="1920" height="1080" controls loop muted playsinline preload="none" aria-label="Animation of a model run in which Europa's ocean forms late"></video>
+<figcaption>Europa in a simulation where its ocean forms around&nbsp;1.69&nbsp;Gyr.</figcaption>
+</figure>
+<p>I extended Dr. Bagheri's thermal and orbital model, which began with an ocean, to start without one. In the new start the rock releases its water as radiogenic and tidal heating warm the interior, and the ice shell is solved from the heat flux. I built a fully ocean-free initial state, a frozen shell welded to the mantle. I ran tens of thousands of evolutions, with and without tidal heating, and compare them with present-day constraints such as the measured moment of&nbsp;inertia.</p>
 
+<h2>Running waves in electron fluids</h2>
+<p>Our work with Leonid Levitov at MIT on <a href="https://arxiv.org/abs/2512.16571" target="_blank" rel="noopener">Dirac fluids</a> predicts that a steady current turns unstable above a critical drift velocity and breaks into running waves, an electronic analog of Kapitza roll waves. I derived the diffusive correction to the growth rate. Before an analytic estimate existed, I showed that the nonlinear state settles on the wavelength of the fastest-growing mode nearly independently of the seed, with amplitude growing as the square root of the drift velocity above threshold. I identified the transport signature, a kink in the time-averaged current, and found that at weak damping the waves slow&nbsp;the&nbsp;current.</p>
+<figure class="wide">
+<button id="waves" class="maps" type="button" title="Click for another start"><span>Start<svg viewBox="0 0 310 214" aria-hidden="true"><rect x="34" y="4" width="272" height="180" fill="none" stroke="#d1d5db"/><path d="M34.0 68.2L34.7 68.4L35.3 68.6L36.0 68.9L36.7 69.3L37.3 70.0L38.0 70.7L38.7 71.7L39.4 72.7L40.0 73.8L40.7 75.0L41.4 76.3L42.0 77.8L42.7 79.3L43.4 80.9L44.0 82.5L44.7 84.3L45.4 86.1L46.1 88.1L46.7 89.9L47.4 91.8L48.1 93.9L48.7 95.9L49.4 97.8L50.1 99.9L50.7 101.9L51.4 103.8L52.1 105.7L52.8 107.6L53.4 109.5L54.1 111.2L54.8 113.0L55.4 114.6L56.1 116.2L56.8 117.7L57.4 119.1L58.1 120.3L58.8 121.6L59.5 122.7L60.1 123.7L60.8 124.5L61.5 125.3L62.1 125.9L62.8 126.5L63.5 126.9L64.1 127.3L64.8 127.4L65.5 127.4L66.2 127.4L66.8 127.3L67.5 127.0L68.2 126.7L68.8 126.3L69.5 125.8L70.2 125.1L70.8 124.4L71.5 123.5L72.2 122.7L72.9 121.9L73.5 120.9L74.2 119.8L74.9 118.8L75.5 117.7L76.2 116.6L76.9 115.3L77.5 114.2L78.2 113.1L78.9 111.9L79.6 110.7L80.2 109.6L80.9 108.5L81.6 107.4L82.2 106.4L82.9 105.3L83.6 104.5L84.2 103.5L84.9 102.7L85.6 101.9L86.3 101.2L86.9 100.5L87.6 99.9L88.3 99.4L88.9 98.9L89.6 98.5L90.3 98.2L90.9 98.1L91.6 98.0L92.3 97.8L93.0 97.8L93.6 97.8L94.3 98.0L95.0 98.1L95.6 98.4L96.3 98.7L97.0 99.1L97.6 99.4L98.3 99.8L99.0 100.3L99.7 100.7L100.3 101.3L101.0 101.7L101.7 102.3L102.3 102.8L103.0 103.4L103.7 103.9L104.3 104.4L105.0 104.9L105.7 105.3L106.4 105.7L107.0 106.2L107.7 106.4L108.4 106.7L109.0 107.0L109.7 107.1L110.4 107.3L111.0 107.3L111.7 107.3L112.4 107.3L113.1 107.1L113.7 106.9L114.4 106.6L115.1 106.2L115.7 105.7L116.4 105.2L117.1 104.6L117.7 103.9L118.4 103.2L119.1 102.4L119.8 101.6L120.4 100.7L121.1 99.8L121.8 98.8L122.4 97.7L123.1 96.6L123.8 95.5L124.4 94.3L125.1 93.2L125.8 92.1L126.5 90.9L127.1 89.8L127.8 88.6L128.5 87.5L129.1 86.4L129.8 85.3L130.5 84.3L131.1 83.4L131.8 82.4L132.5 81.6L133.2 80.7L133.8 80.0L134.5 79.5L135.2 78.9L135.8 78.4L136.5 78.1L137.2 77.8L137.8 77.7L138.5 77.7L139.2 77.7L139.9 77.9L140.5 78.2L141.2 78.6L141.9 79.2L142.5 79.9L143.2 80.6L143.9 81.4L144.5 82.5L145.2 83.6L145.9 84.8L146.6 86.1L147.2 87.5L147.9 88.9L148.6 90.6L149.2 92.3L149.9 93.9L150.6 95.7L151.2 97.5L151.9 99.5L152.6 101.3L153.3 103.2L153.9 105.3L154.6 107.3L155.3 109.2L155.9 111.3L156.6 113.3L157.3 115.2L157.9 117.1L158.6 118.9L159.3 120.8L160.0 122.6L160.6 124.2L161.3 125.9L162.0 127.4L162.6 128.8L163.3 130.2L164.0 131.5L164.6 132.6L165.3 133.5L166.0 134.4L166.7 135.1L167.3 135.8L168.0 136.2L168.7 136.6L169.3 136.7L170.0 136.9L170.7 136.7L171.3 136.6L172.0 136.2L172.7 135.8L173.3 135.1L174.0 134.4L174.7 133.5L175.4 132.6L176.0 131.5L176.7 130.2L177.4 128.8L178.0 127.4L178.7 125.9L179.4 124.2L180.0 122.6L180.7 120.8L181.4 118.9L182.1 117.1L182.7 115.2L183.4 113.3L184.1 111.3L184.7 109.2L185.4 107.3L186.1 105.3L186.7 103.2L187.4 101.3L188.1 99.5L188.8 97.5L189.4 95.7L190.1 93.9L190.8 92.3L191.4 90.6L192.1 88.9L192.8 87.5L193.4 86.1L194.1 84.8L194.8 83.6L195.5 82.5L196.1 81.4L196.8 80.6L197.5 79.9L198.1 79.2L198.8 78.6L199.5 78.2L200.1 77.9L200.8 77.7L201.5 77.7L202.2 77.7L202.8 77.8L203.5 78.1L204.2 78.4L204.8 78.9L205.5 79.5L206.2 80.0L206.8 80.7L207.5 81.6L208.2 82.4L208.9 83.4L209.5 84.3L210.2 85.3L210.9 86.4L211.5 87.5L212.2 88.6L212.9 89.8L213.5 90.9L214.2 92.1L214.9 93.2L215.6 94.3L216.2 95.5L216.9 96.6L217.6 97.7L218.2 98.8L218.9 99.8L219.6 100.7L220.2 101.6L220.9 102.4L221.6 103.2L222.3 103.9L222.9 104.6L223.6 105.2L224.3 105.7L224.9 106.2L225.6 106.6L226.3 106.9L226.9 107.1L227.6 107.3L228.3 107.3L229.0 107.3L229.6 107.3L230.3 107.1L231.0 107.0L231.6 106.7L232.3 106.4L233.0 106.2L233.6 105.7L234.3 105.3L235.0 104.9L235.7 104.4L236.3 103.9L237.0 103.4L237.7 102.8L238.3 102.3L239.0 101.7L239.7 101.3L240.3 100.7L241.0 100.3L241.7 99.8L242.4 99.4L243.0 99.1L243.7 98.7L244.4 98.4L245.0 98.1L245.7 98.0L246.4 97.8L247.0 97.8L247.7 97.8L248.4 98.0L249.1 98.1L249.7 98.2L250.4 98.5L251.1 98.9L251.7 99.4L252.4 99.9L253.1 100.5L253.7 101.2L254.4 101.9L255.1 102.7L255.8 103.5L256.4 104.5L257.1 105.3L257.8 106.4L258.4 107.4L259.1 108.5L259.8 109.6L260.4 110.7L261.1 111.9L261.8 113.1L262.5 114.2L263.1 115.3L263.8 116.6L264.5 117.7L265.1 118.8L265.8 119.8L266.5 120.9L267.1 121.9L267.8 122.7L268.5 123.5L269.2 124.4L269.8 125.1L270.5 125.8L271.2 126.3L271.8 126.7L272.5 127.0L273.2 127.3L273.8 127.4L274.5 127.4L275.2 127.4L275.9 127.3L276.5 126.9L277.2 126.5L277.9 125.9L278.5 125.3L279.2 124.5L279.9 123.7L280.5 122.7L281.2 121.6L281.9 120.3L282.6 119.1L283.2 117.7L283.9 116.2L284.6 114.6L285.2 113.0L285.9 111.2L286.6 109.5L287.2 107.6L287.9 105.7L288.6 103.8L289.3 101.9L289.9 99.9L290.6 97.8L291.3 95.9L291.9 93.9L292.6 91.8L293.3 89.9L293.9 88.1L294.6 86.1L295.3 84.3L296.0 82.5L296.6 80.9L297.3 79.3L298.0 77.8L298.6 76.3L299.3 75.0L300.0 73.8L300.6 72.7L301.3 71.7L302.0 70.7L302.7 70.0L303.3 69.3L304.0 68.9L304.7 68.6L305.3 68.4L306.0 68.2" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><text x="170.0" y="208" text-anchor="middle">Position</text><text transform="translate(20 94.0) rotate(-90)" text-anchor="middle">Density</text></svg></span><span>End<svg viewBox="0 0 310 214" aria-hidden="true"><rect x="34" y="4" width="272" height="180" fill="none" stroke="#d1d5db"/><path d="M34.0 139.0L34.7 132.2L35.3 125.1L36.0 118.0L36.7 110.5L37.3 103.1L38.0 95.5L38.7 88.0L39.4 80.3L40.0 72.8L40.7 65.3L41.4 57.8L42.0 50.3L42.7 43.1L43.4 36.0L44.0 29.3L44.7 23.6L45.4 21.0L46.1 25.3L46.7 43.2L47.4 73.6L48.1 105.3L48.7 130.6L49.4 148.1L50.1 159.1L50.7 165.4L51.4 168.0L52.1 168.2L52.8 166.3L53.4 163.2L54.1 158.8L54.8 153.7L55.4 147.9L56.1 141.6L56.8 134.9L57.4 128.0L58.1 120.9L58.8 113.5L59.5 106.0L60.1 98.5L60.8 90.9L61.5 83.2L62.1 75.7L62.8 68.1L63.5 60.6L64.1 53.1L64.8 45.7L65.5 38.5L66.2 31.5L66.8 25.5L67.5 21.5L68.2 23.2L68.8 36.5L69.5 64.2L70.2 96.6L70.8 124.1L71.5 143.7L72.2 156.5L72.9 163.8L73.5 167.5L74.2 168.2L74.9 166.8L75.5 163.8L76.2 159.8L76.9 154.9L77.5 149.3L78.2 143.1L78.9 136.5L79.6 129.7L80.2 122.4L80.9 115.2L81.6 107.7L82.2 100.2L82.9 92.5L83.6 84.9L84.2 77.3L84.9 69.7L85.6 62.1L86.3 54.6L86.9 47.2L87.6 39.9L88.3 32.9L88.9 26.7L89.6 22.1L90.3 22.1L90.9 32.5L91.6 57.9L92.3 90.3L93.0 119.2L93.6 140.5L94.3 154.4L95.0 162.7L95.6 167.0L96.3 168.3L97.0 167.3L97.6 164.7L98.3 160.8L99.0 156.1L99.7 150.5L100.3 144.5L101.0 138.0L101.7 131.2L102.3 124.1L103.0 116.7L103.7 109.4L104.3 101.9L105.0 94.2L105.7 86.6L106.4 78.9L107.0 71.4L107.7 63.8L108.4 56.3L109.0 48.9L109.7 41.5L110.4 34.4L111.0 27.9L111.7 22.6L112.4 21.0L113.1 27.6L113.7 48.9L114.4 80.9L115.1 111.6L115.7 135.2L116.4 151.2L117.1 161.1L117.7 166.5L118.4 168.6L119.1 168.2L119.8 165.9L120.4 162.5L121.1 158.0L121.8 152.7L122.4 146.9L123.1 140.5L123.8 133.8L124.4 126.7L125.1 119.6L125.8 112.3L126.5 104.8L127.1 97.3L127.8 89.6L128.5 82.1L129.1 74.5L129.8 67.0L130.5 59.5L131.1 52.0L131.8 44.6L132.5 37.5L133.2 30.7L133.8 24.6L134.5 20.5L135.2 21.9L135.8 35.0L136.5 62.7L137.2 95.5L137.8 123.4L138.5 143.6L139.2 156.6L139.9 164.4L140.5 168.2L141.2 169.1L141.9 167.9L142.5 165.2L143.2 161.2L143.9 156.5L144.5 150.9L145.2 144.8L145.9 138.4L146.6 131.6L147.2 124.5L147.9 117.3L148.6 109.9L149.2 102.5L149.9 95.0L150.6 87.4L151.2 79.9L151.9 72.4L152.6 64.9L153.3 57.4L153.9 50.0L154.6 42.8L155.3 35.7L155.9 29.0L156.6 23.2L157.3 19.7L157.9 22.2L158.6 37.4L159.3 66.5L160.0 99.4L160.6 126.5L161.3 145.8L162.0 158.1L162.6 165.5L163.3 168.8L164.0 169.5L164.6 168.3L165.3 165.4L166.0 161.3L166.7 156.5L167.3 151.1L168.0 144.9L168.7 138.5L169.3 131.7L170.0 124.6L170.7 117.6L171.3 110.2L172.0 102.7L172.7 95.3L173.3 87.8L174.0 80.3L174.7 72.8L175.4 65.3L176.0 57.9L176.7 50.6L177.4 43.3L178.0 36.4L178.7 29.6L179.4 23.6L180.0 19.6L180.7 20.7L181.4 33.2L182.1 60.4L182.7 93.5L183.4 122.1L184.1 143.0L184.7 156.6L185.4 164.7L186.1 168.8L186.7 170.0L187.4 169.0L188.1 166.5L188.8 162.7L189.4 158.0L190.1 152.6L190.8 146.7L191.4 140.4L192.1 133.7L192.8 126.7L193.4 119.6L194.1 112.3L194.8 104.9L195.5 97.5L196.1 90.0L196.8 82.5L197.5 75.2L198.1 67.7L198.8 60.3L199.5 52.9L200.1 45.7L200.8 38.6L201.5 31.8L202.2 25.5L202.8 20.5L203.5 19.2L204.2 26.4L204.8 48.5L205.5 81.0L206.2 112.1L206.8 135.9L207.5 152.2L208.2 162.2L208.9 167.7L209.5 170.0L210.2 169.8L210.9 167.7L211.5 164.4L212.2 160.1L212.9 154.9L213.5 149.3L214.2 143.1L214.9 136.6L215.6 129.7L216.2 122.7L216.9 115.5L217.6 108.1L218.2 100.7L218.9 93.2L219.6 85.9L220.2 78.4L220.9 70.9L221.6 63.5L222.3 56.1L222.9 48.9L223.6 41.8L224.3 34.9L224.9 28.2L225.6 22.5L226.3 19.2L226.9 21.8L227.6 37.1L228.3 66.4L229.0 99.4L229.6 126.6L230.3 145.9L231.0 158.4L231.6 165.8L232.3 169.3L233.0 170.0L233.6 168.7L234.3 165.9L235.0 162.0L235.7 157.2L236.3 151.8L237.0 145.6L237.7 139.2L238.3 132.6L239.0 125.6L239.7 118.4L240.3 111.2L241.0 103.8L241.7 96.3L242.4 88.8L243.0 81.3L243.7 73.9L244.4 66.4L245.0 59.0L245.7 51.8L246.4 44.6L247.0 37.5L247.7 30.7L248.4 24.6L249.1 20.1L249.7 20.1L250.4 30.4L251.1 55.7L251.7 88.6L252.4 118.3L253.1 140.1L253.7 154.7L254.4 163.6L255.1 168.2L255.8 169.7L256.4 169.0L257.1 166.6L257.8 163.0L258.4 158.4L259.1 153.1L259.8 147.3L260.4 140.9L261.1 134.2L261.8 127.4L262.5 120.2L263.1 113.0L263.8 105.6L264.5 98.1L265.1 90.6L265.8 83.1L266.5 75.6L267.1 68.1L267.8 60.7L268.5 53.3L269.2 46.1L269.8 39.0L270.5 32.1L271.2 25.8L271.8 21.1L272.5 20.3L273.2 28.9L273.8 52.2L274.5 84.9L275.2 115.1L275.9 137.9L276.5 153.1L277.2 162.5L277.9 167.5L278.5 169.3L279.2 168.7L279.9 166.5L280.5 162.9L281.2 158.4L281.9 153.1L282.6 147.3L283.2 140.9L283.9 134.2L284.6 127.3L285.2 120.2L285.9 112.8L286.6 105.5L287.2 98.0L287.9 90.5L288.6 82.9L289.3 75.3L289.9 67.8L290.6 60.4L291.3 52.9L291.9 45.7L292.6 38.6L293.3 31.7L293.9 25.5L294.6 21.1L295.3 21.4L296.0 32.2L296.6 57.9L297.3 90.6L298.0 119.5L298.6 140.8L299.3 154.8L300.0 163.3L300.6 167.6L301.3 168.8L302.0 167.9L302.7 165.4L303.3 161.5L304.0 156.8L304.7 151.3L305.3 145.4L306.0 139.0" fill="none" stroke="#f28c1d" stroke-width="2" stroke-linejoin="round"/><text x="170.0" y="208" text-anchor="middle">Position</text><text transform="translate(20 94.0) rotate(-90)" text-anchor="middle">Density</text></svg></span></button>
+<figcaption>Irrespective of initial conditions, the system converges to the same&nbsp;spatial&nbsp;pattern.</figcaption>
+</figure>
+<p>In a second project I built a momentum-grid solver for the eigenmodes of the electron collision operator that does not assume circular symmetry, and found its energy&nbsp;zero&nbsp;mode.</p>
 
-                        <!-- Research Impact Metrics -->
-                        <!-- <div class="mx-3 lg:mx-7 mt-8">
-                           <h2 class="text-2xl lg:text-2xl font-bold my-3 relative overflow-hidden pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-full after:bg-gradient-to-r after:from-accent-500 after:to-purple-500 after:rounded-full">Research Impact</h2>
-                           
-                           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
-                              <div class="text-center p-6 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-xl shadow-lg">
-                                 <div class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                       <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                 </div>
-                                 <div class="text-2xl font-bold text-accent-500">1</div>
-                                 <div class="text-sm text-gray-600 dark:text-gray-300">First-author publication</div>
-                              </div>
-                              
-                              <div class="text-center p-6 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-xl shadow-lg">
-                                 <div class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                       <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
-                                    </svg>
-                                 </div>
-                                 <div class="text-2xl font-bold text-accent-500">1.2 TB</div>
-                                 <div class="text-sm text-gray-600 dark:text-gray-300">Simulation data is processing</div>
-                              </div>
-                              
-                              <div class="text-center p-6 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-xl shadow-lg">
-                                 <div class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                       <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd"/>
-                                    </svg>
-                                 </div>
-                                 <div class="text-2xl font-bold text-accent-500">Open</div>
-                                 <div class="text-sm text-gray-600 dark:text-gray-300">Source & reproducible</div>
-                              </div>
-                           </div>
-                        </div>
+<h2>Dark matter around black holes</h2>
+<p>In Mark Vogelsberger's group at MIT, from August 2025 to February 2026, I extended the Fokker-Planck theory of stellar encounters to self-interacting dark matter around a supermassive black hole, where fluid models of core collapse break down. I derived the velocity diffusion coefficients to third order and the speed above which truncating at second&nbsp;order&nbsp;fails.</p>
 
-                        <!-- Research Tools & Code -->
-                        <!-- <div class="mx-3 lg:mx-7 mt-8">
-                           <h2 class="text-2xl lg:text-2xl font-bold my-3 relative overflow-hidden pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-1 after:w-full after:bg-gradient-to-r after:from-accent-500 after:to-purple-500 after:rounded-full">Research Tools & Code</h2>
-                           
-                           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                              <div class="bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-xl p-6 shadow-lg h-80 flex flex-col">
-                                 <div class="flex items-center justify-center mb-4">
-                                    <div class="w-16 h-16 bg-gray-900 dark:bg-white rounded-lg flex items-center justify-center">
-                                       <svg style="width: 24px; height: 24px;" class="text-white dark:text-black" fill="currentColor" viewBox="0 0 24 24">
-                                          <path fill-rule="evenodd" d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                                       </svg>
-                                    </div>
-                                 </div>
-                                 <h3 class="font-bold text-lg mb-3 text-center">Analysis Code Repository</h3>
-                                 <p class="text-sm text-gray-600 dark:text-gray-300 mb-4 text-center flex-grow">
-                                    All research code available on GitHub with detailed documentation and reproducible notebooks. Features custom FFT implementations and structure function analysis tools.
-                                 </p>
-                                 <div class="text-center mt-auto">
-                                    <a href="https://github.com/astrosander" class="inline-flex items-center px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-black rounded-lg hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors duration-300 font-medium">
-                                       View Repository
-                                    </a>
-                                 </div>
-                              </div>
-                              
-                              <div class="bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-xl p-6 shadow-lg h-80 flex flex-col">
-                                 <div class="flex items-center justify-center mb-4">
-                                    <div class="w-16 h-16 bg-accent-500 rounded-lg flex items-center justify-center">
-                                       <svg style="width: 24px; height: 24px;" class="text-white" fill="currentColor" viewBox="0 0 24 24">
-                                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                       </svg>
-                                    </div>
-                                 </div>
-                                 <h3 class="font-bold text-lg mb-3 text-center">Interactive Notebooks</h3>
-                                 <p class="text-sm text-gray-600 dark:text-gray-300 mb-4 text-center flex-grow">
-                                    Explore research data and reproduce analysis results with interactive Jupyter notebooks. Includes visualization tools for structure functions and spectral analysis.
-                                 </p>
-                                 <div class="text-center mt-auto">
-                                    <a href="#" class="inline-flex items-center px-6 py-3 bg-accent-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-300 font-medium">
-                                       Launch Notebook
-                                    </a>
-                                 </div>
-                              </div>
-                           </div>
-                        </div> --> 
-
-                        <!-- Publications -->
-                        <div class="mx-3 lg:mx-7" style="margin-top: 2.5rem;">
-                           <h2 class="text-xl sm:text-2xl font-bold mb-4">Publications</h2>
-                           <div class="space-y-6 mb-8">
-                              <div class="border border-gray-200 p-6 rounded-lg bg-white">
-                                 <h4 class="font-bold text-base mb-1">1. Recovering 3D Magnetic Turbulence from Single-Frequency Faraday Screens</h4>
-                                 <p class="text-sm mb-1"><em>The Astrophysical Journal</em> 1011, 16 (2026). <a href="https://doi.org/10.3847/1538-4357/aeac22" target="_blank" class="text-accent-500 hover:underline">doi 10.3847/1538-4357/aeac22</a></p>
-                                 <p class="text-sm mb-3"><strong>Aliaksandr Melnichenka</strong>, Alex Lazarian, Dmitri Pogosyan</p>
-                                 <p class="text-sm text-justify">Tests the directional spectrum, a statistic introduced by Lazarian and Pogosyan, against MHD simulations and synthetic models, and shows when radio polarization at a single frequency is enough to measure interstellar magnetic turbulence.</p>
-                                 <div style="margin-top: 0.75rem;"><a href="https://doi.org/10.3847/1538-4357/aeac22" target="_blank" class="link-btn">Paper</a><a href="https://github.com/astrosander/AstroTurbulence" target="_blank" class="link-btn"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:0.35rem;fill:currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a></div>
-                                 <img src="img/directional_spectrum.png" alt="Directional spectrum from MHD simulations, with and without Faraday rotation" class="rounded-lg" style="display: block; margin: 0.75rem auto 0 auto; width: 100%; max-width: 480px;">
-                                 <p class="text-xs" style="margin-top: 0.35rem;">Fig. 4 of the paper, the directional spectrum without (solid) and with (dashed) Faraday rotation.</p>
-                              </div>
-                              <div class="border border-gray-200 p-6 rounded-lg bg-white">
-                                 <h4 class="font-bold text-base mb-1">2. Polarization Directions Trace Turbulence in a Volume That Both Emits and Faraday-rotates</h4>
-                                 <p class="text-sm mb-1">Submitted to The Astrophysical Journal (2026)</p>
-                                 <p class="text-sm mb-3"><strong>Aliaksandr Melnichenka</strong>, Alex Lazarian, Dmitri Pogosyan</p>
-                                 <p class="text-sm text-justify">Shows with MHD simulations that the directional spectrum still traces the turbulence when the same volume both emits synchrotron radiation and Faraday-rotates it, as most of the diffuse radio sky does.</p>
-                              </div>
-                              <div class="border border-gray-200 p-6 rounded-lg bg-white">
-                                 <h4 class="font-bold text-base mb-1">3. Normalized Tangential Polarization Gradients in Turbulent Volumes with Internal Faraday Rotation</h4>
-                                 <p class="text-sm mb-1">Submitted to The Astrophysical Journal (2026)</p>
-                                 <p class="text-sm mb-3"><strong>Aliaksandr Melnichenka</strong>, Alex Lazarian, Dmitri Pogosyan</p>
-                                 <p class="text-sm text-justify">Shows with synthetic observations that the gradient of the polarization direction follows the theory for the same kind of volume. Under strong turbulent rotation its power drops by up to a factor of three relative to Gaussian maps of the same coherence.</p>
-                              </div>
-                              <div class="border border-gray-200 p-6 rounded-lg bg-white">
-                                 <h4 class="font-bold text-base mb-1">4. Directional Statistics of Synchrotron Polarization in Mixed Emitting and Faraday-Rotating Turbulence</h4>
-                                 <p class="text-sm mb-1"><a href="https://arxiv.org/abs/2611.33899" target="_blank" class="text-accent-500 hover:underline">arXiv 2611.33899</a>, submitted to The Astrophysical Journal</p>
-                                 <p class="text-sm mb-3">Alex Lazarian, Dmitri Pogosyan, <strong>Aliaksandr Melnichenka</strong></p>
-                                 <p class="text-sm text-justify">Develops the statistics of polarization directions for a turbulent volume in which synchrotron emission and Faraday rotation coexist, with an exact relation for the directional correlation and the scalings for weak and strong rotation.</p>
-                                 <div style="margin-top: 0.75rem;"><a href="https://arxiv.org/abs/2611.33899" target="_blank" class="link-btn">Preprint</a></div>
-                              </div>
-                              <div class="border border-gray-200 p-6 rounded-lg bg-white">
-                                 <h4 class="font-bold text-base mb-1">5. Spontaneous Running Waves and Self-Oscillatory Transport in Dirac Fluids</h4>
-                                 <p class="text-sm mb-1"><a href="https://arxiv.org/abs/2512.16571" target="_blank" class="text-accent-500 hover:underline">arXiv 2512.16571</a>, in revision at Physical Review Letters</p>
-                                 <p class="text-sm mb-3"><strong>Aliaksandr Melnichenka</strong>*, Prayoga Liong*, Anton Bukhtatyi, Albert Bilous, Leonid Levitov (* Equal contribution)</p>
-                                 <p class="text-sm text-justify">Above a critical current, electron flow in clean graphene becomes unstable and breaks into self-sustained running waves, which give a tunable high-frequency signal.</p>
-                                 <div style="margin-top: 0.75rem;"><a href="https://arxiv.org/abs/2512.16571" target="_blank" class="link-btn">Preprint</a><a href="https://github.com/astrosander/electronic-kapitsa-waves" target="_blank" class="link-btn"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:0.35rem;fill:currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a></div>
-                                 <img src="img/running_waves_fig3.png" alt="Modulation amplitude and time-averaged current versus drift velocity" class="rounded-lg" style="display: block; margin: 0.75rem auto 0 auto; width: 100%; max-width: 480px;">
-                                 <p class="text-xs" style="margin-top: 0.35rem;">Fig. 3 of the manuscript, from my simulations.</p>
-                              </div>
-                              <div class="border border-gray-200 p-6 rounded-lg bg-white">
-                                 <h4 class="font-bold text-base mb-1">6. Has Europa Always Hosted an Ocean?</h4>
-                                 <p class="text-sm mb-1">In preparation (2026)</p>
-                                 <p class="text-sm mb-3"><strong>Aliaksandr Melnichenka</strong>, Amirhossein Bagheri, Jim Fuller</p>
-                                 <p class="text-sm text-justify">Asks whether Europa's ocean is as old as the moon or formed billions of years later, using Dr. Bagheri's coupled thermal and orbital model with an ocean-free start.</p>
-                              </div>
-                           </div>
-                        </div>
-
-                        <!-- Talks -->
-                        <div class="mx-3 lg:mx-7 mt-10">
-                           <h2 class="text-xl sm:text-2xl font-bold mb-4">Talks and Posters</h2>
-                           <ol class="list-decimal text-sm space-y-3 mb-8" style="padding-left: 1.25rem;">
-                              <li><strong>Invited</strong> 30-minute talk on single-frequency Faraday tomography of magnetic turbulence, the only undergraduate invited. The Magnetized Turbulent Universe: A Conference Honoring Alex Lazarian. Playa del Carmen, Mexico. (Nov 2025) <a href="https://burkhart15.wixsite.com/alex-lazarian-confer" target="_blank" class="text-accent-500 hover:underline">Website</a></li>
-                              <li>Oral talk (accepted), "Recovering 3D Magnetic Turbulence from Single-Frequency Faraday Screens". AAS 249th Meeting. Salt Lake City, UT. (Jan 2027)</li>
-                              <li>Oral talk, "Single-frequency Faraday-screen tomography: a practical route to 3-D magnetic turbulence with one map". AAS 247th Meeting. Phoenix, AZ. (Jan 2026) <a href="https://scixplorer.org/abs/2026AAS...24736007M/abstract" target="_blank" class="text-accent-500 hover:underline">Abstract</a>, <a href="https://www.youtube.com/watch?v=NxfLodD7GAI" target="_blank" class="text-accent-500 hover:underline">Video</a></li>
-                              <li>Contributed talk, "Undergraduate-Led High-Resolution MHD Validation of Lazarian-Pogosyan Faraday Turbulence Theory". APS Division of Plasma Physics, 67th Annual Meeting. Long Beach, CA. (Nov 2025) <a href="https://meetings-archive.aps.org/dpp/2025/go09/13/" target="_blank" class="text-accent-500 hover:underline">Abstract</a>, <a href="https://www.youtube.com/watch?v=4Ne0LyWSAVQ" target="_blank" class="text-accent-500 hover:underline">Video</a></li>
-                              <li>Poster, "Recovering 3-D Magnetic Turbulence from a Single Polarization Map". PhysCon, Society of Physics Students. Denver, CO. (Nov 2025) <a href="https://aip.brightspotcdn.com/bb/f3/d09cd385409d8697f41f9f153b0d/2025-spscon-abstract-book-v3-coauthors.pdf" target="_blank" class="text-accent-500 hover:underline">Abstract</a></li>
-                              <li>Talks, "Has Europa Always Hosted an Ocean?". Caltech SURF and Berea symposium. (Aug, Sep 2026) <a href="https://sfp.caltech.edu/documents/35596/2026_Abstract_Book.pdf" target="_blank" class="text-accent-500 hover:underline">Abstract</a>, <a href="https://bereafaust.wpengine.com/wp-content/uploads/2026/09/WebPlusPlenary2026.pdf" target="_blank" class="text-accent-500 hover:underline">Program</a></li>
-                              <li>Invited talk. University of Kentucky Society of Physics Students. Lexington, KY. (Oct 2025) <a href="https://www.youtube.com/watch?v=AiC85nf9JSw" target="_blank" class="text-accent-500 hover:underline">Video</a>, <a href="/turbulence/" class="text-accent-500 hover:underline">Talk page</a></li>
-                           </ol>
-                        </div>
-                     </div>
-                  </div>
-               </main>
-               <footer></footer>
-            </div>
-            <footer class="flex flex-row justify-center my-8">
-               <p class="text-xs">Last updated November 2026</p>
-            </footer>
-         </div>
-      </div>
-   </body>
+<h2>Talks</h2>
+<ul>
+   <li>Invited 30-minute talk, "Single-Frequency Faraday Tomography of 3D Magnetic Turbulence", the only undergraduate invited speaker. <a href="https://burkhart15.wixsite.com/alex-lazarian-confer" target="_blank" rel="noopener">The Magnetized Turbulent Universe: A Conference Honoring Alex Lazarian</a>, November 2025.</li>
+   <li>Contributed talk, AAS 249th Meeting, January&nbsp;2027.</li>
+   <li>Talks, "Has Europa Always Hosted an Ocean?", Caltech SURF and Berea Undergraduate Research and Internship Symposium, August&nbsp;2026. <a href="https://sfp.caltech.edu/documents/35596/2026_Abstract_Book.pdf" target="_blank" rel="noopener">Abstract</a>&nbsp;&nbsp;<a href="https://bereafaust.wpengine.com/wp-content/uploads/2026/09/WebPlusPlenary2026.pdf" target="_blank" rel="noopener">Program</a></li>
+   <li>Contributed talk, AAS 247th Meeting, January 2026. <a href="https://scixplorer.org/abs/2026AAS...24736007M/abstract" target="_blank" rel="noopener">Abstract</a>&nbsp;&nbsp; <a href="https://www.youtube.com/watch?v=NxfLodD7GAI" target="_blank" rel="noopener">Video</a></li>
+   <li>Contributed talk, APS Division of Plasma Physics 67th Annual Meeting, November 2025. <a href="https://meetings-archive.aps.org/dpp/2025/go09/13/" target="_blank" rel="noopener">Abstract</a>&nbsp;&nbsp; <a href="https://www.youtube.com/watch?v=4Ne0LyWSAVQ" target="_blank" rel="noopener">Video</a></li>
+</ul>
+<p class="credit">Europa water layer drawn 3 times thicker. Textures NASA/JPL (B.&nbsp;Jónsson), <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a>,&nbsp;modified).</p>
+</main>
+<footer>Last updated November 2026</footer>
+</body>
 </html>
-

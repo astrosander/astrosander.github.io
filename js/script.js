@@ -17,7 +17,6 @@ gtag('js', new Date());
 
 gtag('config', 'G-9L31WBESWQ');
 
-// Function to add Google Tag Manager to the head
 function addGoogleTagManagerToHead() {
     var gtmScript = document.createElement('script');
     gtmScript.innerHTML = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -28,7 +27,6 @@ function addGoogleTagManagerToHead() {
     document.head.appendChild(gtmScript);
 }
 
-// Function to add Google Tag Manager noscript to the body
 function addGoogleTagManagerNoscriptToBody() {
     var gtmNoscript = document.createElement('noscript');
     gtmNoscript.innerHTML = `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KC6SSTZW"
@@ -36,6 +34,5 @@ function addGoogleTagManagerNoscriptToBody() {
     document.body.insertBefore(gtmNoscript, document.body.firstChild);
 }
 
-// Execute functions to add GTM code
 addGoogleTagManagerToHead();
 addGoogleTagManagerNoscriptToBody();
