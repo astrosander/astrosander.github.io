@@ -10,4 +10,7 @@ document.addEventListener("fullscreenchange", () => V.forEach(v => swap(v, docum
 const io = new IntersectionObserver(E => E.forEach(e => { const v = e.target; if (document.fullscreenElement === v) return;
   if (e.isIntersecting) { if (v.auto) v.play().catch(() => {}); } else if (!v.paused) { v.byScript = true; v.pause(); } }), { threshold: 0.4 });
 V.forEach(v => io.observe(v));
+if (matchMedia("(hover: hover)").matches) document.querySelectorAll(".clip video[controls]").forEach(v => { v.tabIndex = 0;
+  const show = () => { v.controls = document.fullscreenElement === v || v.matches(":hover") || v.matches(":focus-visible"); };
+  ["mouseenter", "mouseleave", "focus", "blur"].forEach(n => v.addEventListener(n, show)); document.addEventListener("fullscreenchange", show); show(); });
 })();
