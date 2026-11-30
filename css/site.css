@@ -28,6 +28,7 @@ figcaption { margin-top: 6px; }
 .wide figcaption { max-width: 760px; margin: 12px auto 0; text-align: center; text-wrap: balance; }
 .mid img { max-width: 640px; margin: 0 auto; }
 .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 640px; margin: 0 auto; text-align: center; }
+div.maps { max-width: 540px; }
 .maps img { margin-top: 6px; }
 #waves { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 #waves span { display: block; }
